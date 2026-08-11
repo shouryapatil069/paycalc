@@ -5,6 +5,7 @@ import { PaymentModal } from './PaymentModal';
 import { PaymentSuccess } from './PaymentSuccess';
 import { evaluateExpression, toggleSign } from '../utils/calculator';
 import { History, Sparkles, ShieldCheck } from 'lucide-react';
+import { ANSWER_UNLOCK_PRICE_INR, APP_SUBTITLE } from '../config/constants';
 
 export interface HistoryItem {
   id: string;
@@ -169,13 +170,13 @@ export const Calculator: React.FC = () => {
         <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-800/80">
           <div>
             <h1 className="text-2xl font-black font-sans tracking-tight text-white flex items-center gap-2">
-              <span>PAYCALC</span>
+              <span>CALCULATOR</span>
               <span className="text-xs px-2 py-0.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-full font-mono">
-                ₹99 / Calc
+                ₹{ANSWER_UNLOCK_PRICE_INR} / Calc
               </span>
             </h1>
             <p className="text-xs font-semibold text-gray-400 mt-0.5">
-              Math is free. Answers aren't.
+              {APP_SUBTITLE}
             </p>
           </div>
 
@@ -238,7 +239,7 @@ export const Calculator: React.FC = () => {
         {/* Footer Note */}
         <div className="mt-5 text-center text-[11px] text-gray-500 flex items-center justify-center gap-1 font-sans">
           <ShieldCheck className="w-3.5 h-3.5 text-gray-400" />
-          <span>Every new calculation requires a new ₹99 unlock.</span>
+          <span>Every new calculation requires a new ₹{ANSWER_UNLOCK_PRICE_INR} unlock.</span>
         </div>
       </div>
 

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Delete, Lock } from 'lucide-react';
+import { ANSWER_UNLOCK_PRICE_INR } from '../config/constants';
 
 interface CalculatorKeypadProps {
   onKeyPress: (key: string) => void;
@@ -156,7 +157,7 @@ export const CalculatorKeypad: React.FC<CalculatorKeypadProps> = ({
             ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-500/20'
             : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-emerald-500/20'
         }`}
-        title="Calculate (Requires ₹99 to reveal)"
+        title={`Calculate (Requires ₹${ANSWER_UNLOCK_PRICE_INR} to reveal)`}
       >
         <Lock className="w-4 h-4" />
         <span>=</span>

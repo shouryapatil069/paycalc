@@ -2,6 +2,7 @@ import React from 'react';
 import { Calculator } from './components/Calculator';
 import { paymentService } from './services/paymentService';
 import { Lock, ShieldCheck, Zap } from 'lucide-react';
+import { APP_NAME } from './config/constants';
 
 const App: React.FC = () => {
   const isDemo = paymentService.isDemoMode();
@@ -58,7 +59,7 @@ const App: React.FC = () => {
         </div>
 
         <p className="text-gray-500 font-sans">
-          PayCalc © {new Date().getFullYear()} — Built with React, Vite, TypeScript & Tailwind CSS.
+          {APP_NAME} © {new Date().getFullYear()} — Built with React, Vite, TypeScript & Tailwind CSS.
         </p>
       </footer>
     </div>

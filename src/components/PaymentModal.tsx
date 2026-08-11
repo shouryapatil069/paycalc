@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Lock, CheckCircle2, ShieldCheck, CreditCard, Sparkles, Loader2 } from 'lucide-react';
 import { paymentService } from '../services/paymentService';
+import { ANSWER_UNLOCK_PRICE_INR, HUMOROUS_QUOTE } from '../config/constants';
 
 interface PaymentModalProps {
   isOpen: boolean;
@@ -29,7 +30,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
     if (isDemo) {
       // Simulate Demo Payment with short delay
       await paymentService.simulateDemoPayment({
-        amountInINR: 99,
+        amountInINR: ANSWER_UNLOCK_PRICE_INR,
         expression,
         onSuccess: (details) => {
           setIsProcessing(false);
@@ -43,7 +44,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
     } else {
       // Real Razorpay Checkout flow
       await paymentService.processPayment({
-        amountInINR: 99,
+        amountInINR: ANSWER_UNLOCK_PRICE_INR,
         expression,
         onSuccess: (details) => {
           setIsProcessing(false);
@@ -101,7 +102,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
 
           <div className="flex items-center justify-between text-gray-400 pt-2 border-t border-gray-800 text-base">
             <span className="font-sans font-semibold text-gray-300">Price to Reveal:</span>
-            <span className="font-sans text-xl font-extrabold text-emerald-400">₹99</span>
+            <span className="font-sans text-xl font-extrabold text-emerald-400">₹{ANSWER_UNLOCK_PRICE_INR}</span>
           </div>
         </div>
 
@@ -127,12 +128,12 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
             ) : isDemo ? (
               <>
                 <CheckCircle2 className="w-5 h-5" />
-                <span>Demo Payment Successful (Pay ₹99)</span>
+                <span>Demo Payment Successful (Pay ₹{ANSWER_UNLOCK_PRICE_INR})</span>
               </>
             ) : (
               <>
                 <CreditCard className="w-5 h-5" />
-                <span>Pay ₹99 & Reveal Answer</span>
+                <span>Pay ₹{ANSWER_UNLOCK_PRICE_INR} & Reveal Answer</span>
               </>
             )}
           </button>
@@ -150,7 +151,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
         <div className="mt-5 text-center space-y-2 border-t border-gray-800/80 pt-4">
           <p className="text-xs italic text-gray-400 flex items-center justify-center gap-1">
             <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-            <span>Knowledge has a price. Apparently it's ₹99.</span>
+            <span>{HUMOROUS_QUOTE}</span>
           </p>
 
           <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-gray-900 border border-gray-800 rounded-full text-[11px] font-medium text-emerald-400">

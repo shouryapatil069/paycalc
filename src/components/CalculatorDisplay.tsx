@@ -1,5 +1,6 @@
 import React from 'react';
 import { Lock, CheckCircle2, Sparkles, ShieldCheck } from 'lucide-react';
+import { ANSWER_UNLOCK_PRICE_INR, APP_NAME, SUCCESS_SUBTITLE } from '../config/constants';
 
 interface CalculatorDisplayProps {
   expression: string;
@@ -25,12 +26,12 @@ export const CalculatorDisplay: React.FC<CalculatorDisplayProps> = ({
       <div className="flex items-center justify-between text-xs font-medium tracking-wide text-gray-400 mb-2">
         <span className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-emerald-400/80">
           <ShieldCheck className="w-3.5 h-3.5" />
-          <span>PayCalc Engine v1.0</span>
+          <span>{APP_NAME} Engine v1.0</span>
         </span>
         {isPaid ? (
           <span className="inline-flex items-center gap-1 text-emerald-400 bg-emerald-950/60 border border-emerald-800/50 px-2.5 py-0.5 rounded-full font-semibold animate-scale-up">
             <CheckCircle2 className="w-3.5 h-3.5" />
-            <span>₹99 Unlocked</span>
+            <span>₹{ANSWER_UNLOCK_PRICE_INR} Unlocked</span>
           </span>
         ) : isLocked ? (
           <span className="inline-flex items-center gap-1 text-amber-400 bg-amber-950/60 border border-amber-800/50 px-2.5 py-0.5 rounded-full font-semibold">
@@ -57,7 +58,7 @@ export const CalculatorDisplay: React.FC<CalculatorDisplayProps> = ({
             </div>
             <div className="text-xs font-semibold text-emerald-500/90 mt-1 flex items-center justify-end gap-1">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>₹99 well spent.</span>
+              <span>{SUCCESS_SUBTITLE}</span>
             </div>
           </div>
         ) : isLocked ? (
@@ -68,14 +69,14 @@ export const CalculatorDisplay: React.FC<CalculatorDisplayProps> = ({
               <span>🔒 ANSWER LOCKED</span>
             </div>
             <p className="text-xs text-gray-400 mt-0.5">
-              ₹99 required to reveal this answer.
+              ₹{ANSWER_UNLOCK_PRICE_INR} required to reveal this answer.
             </p>
             <button
               onClick={onUnlockClick}
               className="mt-3 inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-bold text-sm rounded-lg shadow-lg shadow-emerald-500/20 transition-all hover:scale-105 active:scale-95 cursor-pointer"
             >
               <Lock className="w-4 h-4" />
-              <span>Unlock for ₹99</span>
+              <span>Unlock for ₹{ANSWER_UNLOCK_PRICE_INR}</span>
             </button>
           </div>
         ) : (

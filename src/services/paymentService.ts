@@ -1,7 +1,9 @@
 /**
- * PayCalc Payment Service Module
- * Handles Demo Mode payments & Production Razorpay integration placeholder.
+ * Calculator Payment Service Module
+ * Handles Demo Mode payments & Production Razorpay integration.
  */
+
+import { ANSWER_UNLOCK_PRICE_INR, ANSWER_UNLOCK_PRICE_PAISE, APP_NAME } from '../config/constants';
 
 export interface PaymentRequestOptions {
   amountInINR: number;
@@ -10,9 +12,6 @@ export interface PaymentRequestOptions {
   onError: (error: string) => void;
 }
 
-/**
- * Global declaration for Razorpay SDK on window
- */
 declare global {
   interface Window {
     Razorpay?: any;
@@ -27,7 +26,6 @@ class PaymentService {
     const keyId = import.meta.env.VITE_RAZORPAY_KEY_ID;
     const forceProduction = import.meta.env.VITE_ENABLE_PRODUCTION_PAYMENTS === 'true';
 
-    // If no public Razorpay Key ID is present, default to Demo Mode safely
     if (!keyId && !forceProduction) {
       return true;
     }
@@ -55,10 +53,9 @@ class PaymentService {
    * Execute payment process. Automatically uses Demo Checkout if key is unconfigured.
    */
   public async processPayment(options: PaymentRequestOptions): Promise<void> {
-    const { amountInINR, expression, onSuccess, onError } = options;
+    const { amountInINR = ANSWER_UNLOCK_PRICE_INR, expression, onSuccess, onError } = options;
 
     if (this.isDemoMode()) {
-      // Demo Payment Mode simulation occurs inside PaymentModal.tsx via simulateDemoPayment()
       return;
     }
 
@@ -71,42 +68,23 @@ class PaymentService {
       }
 
       const keyId = import.meta.env.VITE_RAZORPAY_KEY_ID;
+      const amountInPaise = amountInINR * 100 || ANSWER_UNLOCK_PRICE_PAISE;
 
       /**
        * STEP 1: Backend Order Creation (REQUIRED FOR PRODUCTION)
-       * In production, you MUST call your backend API endpoint to create a Razorpay Order ID.
-       * 
-       * Example API Call:
-       * const response = await fetch('/api/create-razorpay-order', {
-       *   method: 'POST',
-       *   headers: { 'Content-Type': 'application/json' },
-       *   body: JSON.stringify({ amount: amountInINR * 100, currency: 'INR', expression })
-       * });
-       * const { orderId } = await response.json();
+       * In production, call your backend API endpoint to create a Razorpay Order ID.
        */
       const orderIdPlaceholder = "order_mock_" + Math.random().toString(36).substring(2, 10);
 
       const razorpayOptions = {
         key: keyId,
-        amount: amountInINR * 100, // Amount in paise (99 INR = 9900 paise)
+        amount: amountInPaise, // Amount in paise (19 INR = 1900 paise)
         currency: 'INR',
-        name: 'PayCalc Premium',
+        name: `${APP_NAME} Premium`,
         description: `Unlock answer for equation: ${expression}`,
         image: 'https://cdn-icons-png.flaticon.com/512/6195/6195459.png',
-        order_id: orderIdPlaceholder, // Replace with actual backend order_id
+        order_id: orderIdPlaceholder,
         handler: async (response: any) => {
-          /**
-           * STEP 2: Backend Payment Signature Verification (REQUIRED FOR PRODUCTION)
-           * In production, send response.razorpay_payment_id, response.razorpay_order_id,
-           * and response.razorpay_signature to backend to verify signature using your Razorpay Secret Key.
-           * 
-           * Example Backend Verification Call:
-           * const verifyRes = await fetch('/api/verify-razorpay-payment', {
-           *   method: 'POST',
-           *   headers: { 'Content-Type': 'application/json' },
-           *   body: JSON.stringify(response)
-           * });
-           */
           onSuccess({
             transactionId: response.razorpay_payment_id || `pay_${Math.random().toString(36).substring(2, 12)}`,
             mode: 'razorpay',
@@ -136,15 +114,16 @@ class PaymentService {
    * Helper to execute Demo Payment simulation with instant success response.
    */
   public simulateDemoPayment(options: PaymentRequestOptions): Promise<void> {
+    const amount = options.amountInINR || ANSWER_UNLOCK_PRICE_INR;
     return new Promise((resolve) => {
       setTimeout(() => {
-        const demoTxId = `DEMO_PAY_99_${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
+        const demoTxId = `DEMO_PAY_${amount}_${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
         options.onSuccess({
           transactionId: demoTxId,
           mode: 'demo',
         });
         resolve();
-      }, 700); // Realistic 700ms payment processing simulation delay
+      }, 700);
     });
   }
 }

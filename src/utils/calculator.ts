@@ -1,5 +1,5 @@
 /**
- * PayCalc Safe Expression Calculator Engine
+ * Calculator Safe Expression Engine
  * NO eval() used. Uses tokenization and Shunting-Yard algorithm for evaluation.
  */
 

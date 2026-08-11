@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { CheckCircle, Sparkles } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { SUCCESS_SUBTITLE } from '../config/constants';
 
 interface PaymentSuccessProps {
   transactionId: string;
@@ -57,7 +58,7 @@ export const PaymentSuccess: React.FC<PaymentSuccessProps> = ({
 
         <div className="mt-4 flex items-center justify-center gap-1 text-sm font-semibold text-emerald-400">
           <Sparkles className="w-4 h-4 text-amber-400" />
-          <span>₹99 well spent.</span>
+          <span>{SUCCESS_SUBTITLE}</span>
         </div>
 
         <button
