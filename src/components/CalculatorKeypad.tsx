@@ -1,5 +1,5 @@
 import React from 'react';
-import { Delete, Lock } from 'lucide-react';
+import { Delete } from 'lucide-react';
 import { ANSWER_UNLOCK_PRICE_INR } from '../config/constants';
 
 interface CalculatorKeypadProps {
@@ -149,7 +149,6 @@ export const CalculatorKeypad: React.FC<CalculatorKeypadProps> = ({
         <Delete className="w-5 h-5" />
       </button>
       
-      {/* Visually Distinct EQUALS Button */}
       <button
         onClick={() => handleBtnClick('=')}
         className={`btn-tactile p-4 font-bold text-xl rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-lg focus:outline-none ${
@@ -159,7 +158,6 @@ export const CalculatorKeypad: React.FC<CalculatorKeypadProps> = ({
         }`}
         title={`Calculate (Requires ₹${ANSWER_UNLOCK_PRICE_INR} to reveal)`}
       >
-        <Lock className="w-4 h-4" />
         <span>=</span>
       </button>
     </div>
