@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #090d16;
+    color: #f9fafb;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom glass & shadow utilities */
+.fintech-card {
+  background: linear-gradient(145deg, #111827 0%, #0d131f 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.7), 0 0 20px 0 rgba(16, 185, 129, 0.03);
+}
+
+.fintech-modal {
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9);
+}
+
+/* Keypad button tactile press effects */
+.btn-tactile {
+  transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.btn-tactile:active {
+  transform: scale(0.95);
+}
+
+/* Redacted blur style for locked output */
+.redacted-blur {
+  filter: blur(8px);
+  user-select: none;
+  pointer-events: none;
+}

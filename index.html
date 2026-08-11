@@ -1,77 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modern Calculator</title>
-    <meta name="description" content="A clean, responsive, and modern calculator web application built with HTML, CSS, and JavaScript.">
-    
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔒</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PayCalc — Math is free. Answers aren't.</title>
+    <meta name="description" content="PayCalc is the ultimate premium calculator where math is free, but every answer requires ₹99 to reveal." />
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="./style.css">
-</head>
-<body>
-    <div class="background-glow glow-1"></div>
-    <div class="background-glow glow-2"></div>
-    
-    <main class="calculator-container">
-        <!-- Calculator Header / Brand -->
-        <header class="calculator-header">
-            <div class="window-dots">
-                <span class="dot dot-red"></span>
-                <span class="dot dot-yellow"></span>
-                <span class="dot dot-green"></span>
-            </div>
-            <span class="brand-title">MODERN CALC</span>
-        </header>
-
-        <!-- Calculator Display -->
-        <section class="display-container" aria-label="Calculator Display">
-            <div class="previous-operand" id="previous-operand" aria-live="polite"></div>
-            <div class="current-operand" id="current-operand" aria-live="polite">0</div>
-        </section>
-
-        <!-- Calculator Keypad Grid -->
-        <section class="keypad" aria-label="Calculator Keypad">
-            <!-- Row 1 -->
-            <button class="btn btn-func" data-action="clear" title="Clear All (Esc)">AC</button>
-            <button class="btn btn-func" data-action="delete" title="Delete Last (Backspace)">⌫</button>
-            <button class="btn btn-func" data-action="percent" title="Percentage (%)">%</button>
-            <button class="btn btn-op" data-operator="÷" title="Divide (/)">÷</button>
-
-            <!-- Row 2 -->
-            <button class="btn btn-num" data-number="7">7</button>
-            <button class="btn btn-num" data-number="8">8</button>
-            <button class="btn btn-num" data-number="9">9</button>
-            <button class="btn btn-op" data-operator="×" title="Multiply (*)">×</button>
-
-            <!-- Row 3 -->
-            <button class="btn btn-num" data-number="4">4</button>
-            <button class="btn btn-num" data-number="5">5</button>
-            <button class="btn btn-num" data-number="6">6</button>
-            <button class="btn btn-op" data-operator="-" title="Subtract (-)">-</button>
-
-            <!-- Row 4 -->
-            <button class="btn btn-num" data-number="1">1</button>
-            <button class="btn btn-num" data-number="2">2</button>
-            <button class="btn btn-num" data-number="3">3</button>
-            <button class="btn btn-op" data-operator="+" title="Add (+)">+</button>
-
-            <!-- Row 5 -->
-            <button class="btn btn-func" data-action="toggle-sign" title="Toggle Sign (±)">±</button>
-            <button class="btn btn-num" data-number="0">0</button>
-            <button class="btn btn-num" data-action="decimal" title="Decimal Point (.)">.</button>
-            <button class="btn btn-equals" data-action="equals" title="Calculate (= / Enter)">=</button>
-        </section>
-    </main>
-
-    <footer class="app-footer">
-        <p>Built with precision by <strong>Shourya Patil</strong></p>
-    </footer>
-
-    <script src="./script.js"></script>
-</body>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-[#090d16] text-gray-100 min-h-screen font-sans antialiased selection:bg-emerald-500 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
