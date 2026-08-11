@@ -1,12 +1,9 @@
 import React from 'react';
 import { Calculator } from './components/Calculator';
-import { paymentService } from './services/paymentService';
-import { Lock, ShieldCheck, Zap } from 'lucide-react';
-import { APP_NAME } from './config/constants';
+import { Lock, QrCode, ShieldCheck, Zap } from 'lucide-react';
+import { APP_NAME, UPI_ID } from './config/constants';
 
 const App: React.FC = () => {
-  const isDemo = paymentService.isDemoMode();
-
   return (
     <div className="min-h-screen bg-[#090d16] text-gray-100 flex flex-col justify-between p-4 sm:p-6 lg:p-8 font-sans relative selection:bg-emerald-500 selection:text-slate-950">
       {/* Background ambient lighting effects */}
@@ -21,15 +18,16 @@ const App: React.FC = () => {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
             </span>
-            <span className="text-gray-300">Active Mode:</span>
-            <span className="text-emerald-400 font-mono font-bold">
-              {isDemo ? 'Demo Mode' : 'Razorpay Production'}
+            <span className="text-gray-300">Payment Mode:</span>
+            <span className="text-emerald-400 font-mono font-bold flex items-center gap-1">
+              <QrCode className="w-3.5 h-3.5" />
+              <span>UPI QR Code ({UPI_ID})</span>
             </span>
           </div>
 
           <div className="flex items-center gap-2 text-xs text-gray-400 font-mono">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-            <span>{isDemo ? 'No real money charged' : 'Razorpay Gateway Verified'}</span>
+            <span>Scan with GPay / PhonePe / Paytm</span>
           </div>
         </div>
       </header>
@@ -54,7 +52,7 @@ const App: React.FC = () => {
           <span>•</span>
           <span className="flex items-center gap-1">
             <ShieldCheck className="w-3.5 h-3.5 text-teal-400" />
-            <span>Zero key leakage</span>
+            <span>UPI Instant Verification</span>
           </span>
         </div>
 

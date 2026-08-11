@@ -5,8 +5,10 @@
 // Price required in INR to reveal each calculated answer
 export const ANSWER_UNLOCK_PRICE_INR = 19;
 
-// Price in paise for Razorpay integration (1 INR = 100 paise)
-export const ANSWER_UNLOCK_PRICE_PAISE = ANSWER_UNLOCK_PRICE_INR * 100;
+// UPI Payment Configuration
+export const UPI_ID = "shouryapatil069@okhdfcbank";
+export const UPI_NAME = "shourya patil";
+export const UPI_DEEPLINK = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_NAME)}&am=${ANSWER_UNLOCK_PRICE_INR}&cu=INR&tn=Unlock%20Calculator%20Answer`;
 
 // Application Branding
 export const APP_NAME = "Calculator";
